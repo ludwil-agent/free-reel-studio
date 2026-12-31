@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeReel Studio — Free anime cinema</title>
+<meta name="description" content="FreeReel Studio: write your anime story, add reference images, and let free compute powers take turns rendering your scenes.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">🎬</span>
+    <div><strong>FreeReel Studio</strong><small data-i18n="tagline">Free anime cinema, powered by free compute</small></div>
+  </div>
+  <div class="top-actions">
+    <span class="badge-demo" data-i18n="demoBadge">PROTOTYPE · demo powers</span>
+    <button id="flagEn" class="flag" title="English">🇺🇸</button>
+    <button id="flagPt" class="flag" title="Português">🇧🇷</button>
+    <a class="support" href="https://ko-fi.com/ludwilunity" target="_blank" rel="noopener" data-i18n="support">💚 Support the creator</a>
+    <button id="userBtn" class="user-btn">👤 <span data-i18n="signIn">Sign in</span></button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Scenes -->
+  <aside class="panel scenes-panel">
+    <div class="panel-head"><h2 data-i18n="episode">Episode</h2><button id="addScene" class="mini">+ <span data-i18n="scene">Scene</span></button></div>
+    <input id="episodeTitle" class="episode-title" value="Ragnarok Cyberpunk — Episode 1">
+    <ul id="sceneList" class="scene-list"></ul>
+    <div class="panel-head"><h2 data-i18n="queue">Job queue</h2></div>
+    <ul id="jobList" class="job-list"></ul>
+    <div class="panel-head"><h2 data-i18n="activity">Power activity</h2></div>
+    <ul id="logList" class="log-list"></ul>
+  </aside>
+
+  <!-- Preview + timeline -->
+  <section class="stage">
+    <div class="preview-wrap">
+      <canvas id="preview" width="960" height="540"></canvas>
+      <img id="previewImg" alt="" hidden>
+      <div class="preview-hud">
+        <span id="previewScene"></span>
+        <span id="previewState" class="state-chip"></span>
+      </div>
+      <button id="playBtn" class="play-btn" title="Play preview">▶</button>
+    </div>
+    <div class="transport">
+      <span id="timecode">00:00:00</span>
+      <div class="scrub"><div id="scrubFill"></div></div>
+      <span id="duration">00:00:40</span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <p class="demo-note" data-i18n="demoNote">Demo mode: powers are simulated with the real researched free limits (scaled) so you can watch the automatic swap. No real video is generated yet — real APIs plug in one by one.</p>
+  </section>
+
+  <!-- Prompt / references / powers -->
+  <aside class="panel right-panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="prompt" data-i18n="tabPrompt">Prompt</button>
+      <button class="tab" data-tab="powers" data-i18n="tabPowers">Powers</button>
+      <button class="tab" data-tab="connect" data-i18n="tabConnect">Connect</button>
+    </div>
+
+    <div id="tab-prompt" class="tab-body">
+      <label data-i18n="sceneTitle">Scene title</label>
+      <input id="sceneTitle">
+      <label data-i18n="story">Story / prompt (write as much as you want)</label>
+      <textarea id="scenePrompt" rows="9"></textarea>
+      <label data-i18n="firstImage">First image (starting frame)</label>
+      <label class="upload"><input type="file" id="firstImage" accept="image/*"><span data-i18n="uploadFirst">⬆ Upload first image</span></label>
+      <div id="firstThumb" class="thumb-row"></div>
+      <label data-i18n="refImages">Reference images (characters, places, style)</label>
+      <label class="upload"><input type="file" id="refImages" accept="image/*" multiple><span data-i18n="uploadRefs">⬆ Upload references</span></label>
+      <div id="refThumbs" class="thumb-row"></div>
+      <div class="gen-grid">
+        <button class="gen" data-job="video">🎞️ <span data-i18n="genVideo">Generate video</span></button>
+        <button class="gen" data-job="image">🖼️ <span data-i18n="genImage">Generate image</span></button>
+        <button class="gen" data-job="voice">🎙️ <span data-i18n="genVoice">Voice</span></button>
+        <button class="gen" data-job="transcription">📝 <span data-i18n="genTranscription">Transcribe</span></button>
+        <button class="gen" data-job="text">✍️ <span data-i18n="genText">Script help</span></button>
+        <button class="gen primary" id="genAll">⚡ <span data-i18n="genAll">Run whole scene</span></button>
+      </div>
+    </div>
+
+    <div id="tab-powers" class="tab-body" hidden>
+      <p class="hint" data-i18n="powersHint">When one power runs out, the job swaps to the next automatically — you never stop working.</p>
+      <div id="powerList"></div>
+    </div>
+
+    <div id="tab-connect" class="tab-body" hidden>
+      <p class="hint" data-i18n="connectHint">Connect each power in about 1 minute, guided step by step. We never ask for or store your password on other platforms — you sign in on the official site and paste only your own API key into your encrypted vault.</p>
+      <div class="vault-box">
+        <strong>🔐 <span data-i18n="vault">Your key vault</span></strong>
+        <p class="hint" data-i18n="vaultHint">Keys are encrypted on this device with your vault passphrase (AES-GCM). Never plain text, never sent anywhere in this prototype.</p>
+        <input id="vaultPass" type="password" autocomplete="new-password">
+        <button id="vaultBtn" class="mini"></button>
+        <span id="vaultState" class="hint"></span>
+      </div>
+      <div id="connectList"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- Sign-in modal -->
+<div id="loginModal" class="modal" hidden>
+  <div class="modal-card">
+    <h2 data-i18n="welcome">Welcome to FreeReel Studio</h2>
+    <p class="hint" data-i18n="loginHint">Prototype sign-in: local demo entry, no real authentication yet. In the real version you will sign in with Google or e-mail, and each person connects their own free powers.</p>
+    <button id="googleBtn" class="google-btn">G&nbsp; <span data-i18n="google">Continue with Google (demo)</span></button>
+    <label data-i18n="yourName">Your name</label><input id="loginName" value="Wilson">
+    <label>E-mail</label><input id="loginEmail" type="email" value="wilsondsgn@gmail.com">
+    <button id="loginBtn" class="gen primary" data-i18n="enter">Enter studio</button>
+    <button id="loginClose" class="mini" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<!-- Connect wizard modal -->
+<div id="wizardModal" class="modal" hidden>
+  <div class="modal-card">
+    <h2 id="wizardTitle"></h2>
+    <ol id="wizardSteps" class="wizard-steps"></ol>
+    <a id="wizardSite" class="gen" target="_blank" rel="noopener" data-i18n="openOfficial">Open official site ↗</a>
+    <div id="wizardKeyBox">
+      <label data-i18n="pasteKey">Paste your API key (goes to your encrypted vault)</label>
+      <input id="wizardKey" type="password" autocomplete="off" placeholder="sk-…">
+    </div>
+    <button id="wizardSave" class="gen primary" data-i18n="saveConnect">Save & connect</button>
+    <button id="wizardClose" class="mini" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<footer>
+  <span>FreeReel Studio © 2026 Wilson de Jesus (Ludwil Unity) · <span data-i18n="builtWith">designed & directed by Wilson, built with AI assistance</span></span>
+</footer>
+<script src="router.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
