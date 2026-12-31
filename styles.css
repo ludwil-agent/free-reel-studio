@@ -63,3 +63,7 @@ textarea{resize:vertical;line-height:1.45}
 .wizard-steps{line-height:1.6;color:#dbe1ff;padding-left:20px;margin:0}
 footer{padding:14px;text-align:center;color:#7783b8;font-size:12px}
 @media(max-width:1100px){.layout{grid-template-columns:1fr}.scenes-panel{order:2}.right-panel{order:3}.stage{order:1}}
+.tab-body select{width:100%;background:#0b0e1a;border:1px solid #2c3560;border-radius:8px;padding:8px}
+.connect-group{margin:14px 0 6px;color:#ffd75e;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.pill.real{background:#12351f;color:#7ef0a8;border:1px solid #1f6b3a}
+.connect-row .row-btns{display:flex;gap:6px;flex-shrink:0}

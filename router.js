@@ -83,7 +83,9 @@
   }
 
   function pickForce(state, job) {
-    var ids = ORDER[job.type] || [];
+    // Real jobs may restrict to the powers actually plugged in (e.g.
+    // transcription: Deepgram/AssemblyAI only, never a demo stand-in).
+    var ids = job.allowedForces || ORDER[job.type] || [];
     for (var i = 0; i < ids.length; i++) {
       var f = state.forces[ids[i]];
       if (f && isAvailable(state, f, job)) return f;
@@ -140,7 +142,7 @@
       events.push({ type: 'requeued', jobId: job.id });
       return events.concat(dispatch(state, job));
     }
-    force.used = Math.min(force.capacity, force.used + costFor(job, force));
+    force.used = Math.min(force.capacity, force.used + (opts.cost != null ? opts.cost : costFor(job, force)));
     if (force.used >= force.capacity) {
       force.exhaustedUntil = renewAt(force, state.now);
       events.push({ type: 'exhausted', forceId: force.id, until: force.exhaustedUntil });

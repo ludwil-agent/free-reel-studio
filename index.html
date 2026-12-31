@@ -14,7 +14,7 @@
     <div><strong>FreeReel Studio</strong><small data-i18n="tagline">Free anime cinema, powered by free compute</small></div>
   </div>
   <div class="top-actions">
-    <span class="badge-demo" data-i18n="demoBadge">PROTOTYPE · demo powers</span>
+    <span class="badge-demo" data-i18n="demoBadge">PROTOTYPE · real transcription, demo powers</span>
     <button id="flagEn" class="flag" title="English">🇺🇸</button>
     <button id="flagPt" class="flag" title="Português">🇧🇷</button>
     <a class="support" href="https://ko-fi.com/ludwilunity" target="_blank" rel="noopener" data-i18n="support">💚 Support the creator</a>
@@ -51,7 +51,7 @@
       <span id="duration">00:00:40</span>
     </div>
     <div class="timeline" id="timeline"></div>
-    <p class="demo-note" data-i18n="demoNote">Demo mode: powers are simulated with the real researched free limits (scaled) so you can watch the automatic swap. No real video is generated yet — real APIs plug in one by one.</p>
+    <p class="demo-note" data-i18n="demoNote">Transcription is REAL now: connect your own Deepgram or AssemblyAI key (Connect tab) and transcribe scene audio with your free credits — if one runs out, it swaps to the other. Video/image/voice/script powers are still labeled demo simulation; no real video is generated yet.</p>
   </section>
 
   <!-- Prompt / references / powers -->
@@ -73,6 +73,20 @@
       <label data-i18n="refImages">Reference images (characters, places, style)</label>
       <label class="upload"><input type="file" id="refImages" accept="image/*" multiple><span data-i18n="uploadRefs">⬆ Upload references</span></label>
       <div id="refThumbs" class="thumb-row"></div>
+      <label data-i18n="sceneAudio">Scene audio (for real transcription)</label>
+      <label class="upload"><input type="file" id="audioFile" accept="audio/*,video/*"><span data-i18n="uploadAudio">⬆ Upload audio</span></label>
+      <div id="audioInfo" class="hint"></div>
+      <label data-i18n="audioLang">Audio language</label>
+      <select id="audioLang">
+        <option value="auto">Auto</option>
+        <option value="pt">Português</option>
+        <option value="en">English</option>
+      </select>
+      <div id="transcriptBox" hidden>
+        <label data-i18n="transcript">Transcript (real)</label>
+        <textarea id="transcriptText" rows="5" readonly></textarea>
+        <small id="transcriptMeta" class="hint"></small>
+      </div>
       <div class="gen-grid">
         <button class="gen" data-job="video">🎞️ <span data-i18n="genVideo">Generate video</span></button>
         <button class="gen" data-job="image">🖼️ <span data-i18n="genImage">Generate image</span></button>
@@ -98,6 +112,7 @@
         <span id="vaultState" class="hint"></span>
       </div>
       <div id="connectList"></div>
+      <p class="hint" data-i18n="morePowers">More powers join little by little: we research, then connect one by one. The queue above is everything usable today.</p>
     </div>
   </aside>
 </main>
@@ -134,6 +149,7 @@
   <span>FreeReel Studio © 2026 Wilson de Jesus (Ludwil Unity) · <span data-i18n="builtWith">designed & directed by Wilson, built with AI assistance</span></span>
 </footer>
 <script src="router.js"></script>
+<script src="transcription.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -24,9 +24,17 @@ testing; not announced on showcases yet.
 
 - The editor, scene timeline, uploads, job queue, power meters, connection
   wizard and encrypted key vault (AES-GCM) are real and working locally.
-- Powers run in **labeled demo mode**: routing/swap simulation using the
-  real researched free limits (scaled), so the automatic swap is visible.
-  No real video is generated yet. Real APIs plug in one by one.
+- **Transcription is real**: connect your own Deepgram (US$ 200 free credit)
+  or AssemblyAI (US$ 50) API key in the encrypted vault (Connect tab),
+  upload scene audio and transcribe with your credits. If one power runs
+  out (limit/quota error), the job swaps to the other automatically. Your
+  key never leaves your device except to that provider's official API —
+  no key is baked into this code or repository.
+- Other powers (video/image/voice/script) still run in **labeled demo
+  mode**: routing/swap simulation using the real researched free limits
+  (scaled), so the automatic swap is visible. No real video is generated
+  yet. Real APIs plug in one by one; the Connect tab is the queue of
+  everything usable today.
 - Sign-in is a local demo entry (no real authentication yet).
 - Automatic sign-up on third-party platforms is **not** done and will not
   be: their terms forbid automated account creation and require human
@@ -48,6 +56,7 @@ python3 -m http.server 8000
 
 ```bash
 node tests/router.test.cjs
+node tests/transcription.test.cjs
 ```
 
 Code under PolyForm Noncommercial 1.0.0 (see LICENSE and NOTICE.md).

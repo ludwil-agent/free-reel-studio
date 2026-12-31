@@ -41,3 +41,29 @@ bandeiras 🇺🇸/🇧🇷, selo "PROTOTYPE · demo powers" e arquivos servidos
 (app.js, router.js, styles.css, icon.svg). Só para Wilson testar no
 celular; nenhuma vitrine anunciada, nenhum cadastro, nenhum gasto.
 Anunciar só quando ele aprovar depois do teste.
+
+**Transcrição real plugada (Wilson aprovou em 31/12/2026 19:38):** Deepgram
+(US$ 200) e AssemblyAI (US$ 50), as duas forças que Wilson já tem do
+FreeStack, agora funcionam de verdade no app — para ele mostrar funcionando.
+Desenho seguro: nenhuma chave no código/GitHub; a pessoa cola a própria
+chave no cofre cifrado (AES-GCM) e o navegador chama a API oficial direto
+com a chave dela (CORS das duas APIs conferido em 31/12/2026 com a origem
+do GitHub Pages: Deepgram ecoa a origem e permite authorization; AssemblyAI
+allow-origin *). Cliente novo `transcription.js`: ordem Deepgram →
+AssemblyAI, erro de limite/cota (429/402/insufficient) marca a força
+esgotada e pula para a outra, cena que falha fica guardada na fila, sem
+chave o app abre o assistente guiado de conexão (1 minuto, site oficial,
+colar a chave no cofre). Upload de áudio por cena + idioma Auto/PT/EN +
+transcrição real salva na cena. Aba Conectar virou a filinha pedida pelo
+Wilson: ✅ real agora (Deepgram/AssemblyAI), 🔌 pronta para conectar
+(guiado), 📦 pacote manual (Kaggle/Colab/Flow), com nota de que mais
+forças entram pesquisando e conectando aos poucos. Selo honesto novo:
+"PROTOTYPE · real transcription, demo powers" — vídeo/imagem/voz/roteiro
+continuam demonstração rotulada. Testes: roteador 13/13 +
+transcription.test.cjs 18/18 (respostas simuladas; nenhum crédito do Wilson
+gasto — teste com crédito real só ele faz, colando a chave dele).
+**Como Wilson testa:** abrir o site, aba Conectar, criar/abrir o cofre com
+uma senha dele, conectar Deepgram (site oficial → API Keys → criar chave →
+colar no cofre) e/ou AssemblyAI, subir um áudio curto na cena e apertar
+Transcrever. Publicado no GitHub/Pages para ele mostrar; vitrine só depois
+que ele aprovar testando.
