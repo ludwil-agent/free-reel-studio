@@ -9,7 +9,7 @@ const I18N = {
     tabPrompt:'Prompt', tabPowers:'Powers', tabConnect:'Connect', sceneTitle:'Scene title',
     story:'Story / prompt (write as much as you want)', firstImage:'First image (starting frame)', uploadFirst:'⬆ Upload first image',
     refImages:'Reference images (characters, places, style)', uploadRefs:'⬆ Upload references',
-    genVideo:'Generate video', genImage:'Generate image', genVoice:'Voice', genTranscription:'Transcribe', genText:'Script help', genAll:'Run whole scene',
+    genVideo:'Generate video', genImage:'Generate image', genVoice:'Voice', genMusic:'Music', genTranscription:'Transcribe', genText:'Script help', genAll:'Run whole scene',
     powersHint:'When one power runs out, the job swaps to the next automatically — you never stop working.',
     connectHint:'Connect each power in about 1 minute, guided step by step. We never ask for or store your password on other platforms — you sign in on the official site and paste only your own API key into your encrypted vault.',
     vault:'Your key vault', vaultHint:'Keys are encrypted on this device with your vault passphrase (AES-GCM). Never plain text, never sent anywhere in this prototype.',
@@ -23,12 +23,13 @@ const I18N = {
     swapped:(a,b)=>`⚡ Power ran out: ${a} → swapped to ${b}`, started:(j,f)=>`▶ ${j} started on ${f}`,
     finished:(j,f)=>`✅ ${j} done on ${f} (demo)`, pkg:(j,f)=>`📦 ${j}: package ready for ${f} — open it, press run, result returns here`,
     noForce:j=>`⏳ ${j} waiting: every power for this type is out or not connected`,
-    manualDone:'I ran it — attach result (demo)', jobNames:{video:'Video',image:'Image',voice:'Voice',transcription:'Transcription',text:'Script',code:'Assembly'},
+    manualDone:'I ran it — attach result (demo)', jobNames:{video:'Video',image:'Image',voice:'Voice',music:'Music',transcription:'Transcription',text:'Script',code:'Assembly'},
     wizardApi:f=>[`Open the official ${f} site and sign in with your own Google/e-mail (free).`,`Create an API key in the official panel.`,`Copy the key and paste it below — it goes only into your encrypted vault.`,`Done: FreeReel can now call this power and swap automatically when its free limit ends.`],
+    wizardOpen:f=>[`This is an open model: no credits, no watermark. It runs on Kaggle\u2019s free GPU (~30h/week).`,`FreeReel prepares the package (prompt, references, notebook).`,`You press run on Kaggle and the result returns to the scene here.`,`No password is ever asked or stored.`],
     wizardManual:f=>[`Open the official ${f} site and sign in with your own Google/e-mail (free).`,`This power has no free API, so FreeReel prepares the package (prompt, references, notebook).`,`You press run/generate there and the result returns to the scene here.`,`No password is ever asked or stored.`],
     sceneAudio:'Scene audio (for real transcription)', uploadAudio:'⬆ Upload audio', audioLang:'Audio language',
     transcript:'Transcript (real)', groupReal:'✅ Real now — connect your key', groupApi:'🔌 Ready to connect (guided)',
-    groupManual:'📦 Manual package — you press run there',
+    groupManual:'📦 Manual package — you press run there', groupOpen:'🧩 Open model on Kaggle — no quota, no watermark', freePowerLabel:'Free power:',
     morePowers:'More powers join little by little: we research, then connect one by one. The queue above is everything usable today.',
     realConnected:'REAL · connected', keySaved:'Key saved — unlock vault', removeKey:'Remove',
     needAudio:'⬆ Upload the scene audio first, then press Transcribe.',
@@ -44,7 +45,7 @@ const I18N = {
     tabPrompt:'Prompt', tabPowers:'Forças', tabConnect:'Conectar', sceneTitle:'Título da cena',
     story:'História / prompt (escreva o quanto quiser)', firstImage:'Primeira imagem (quadro inicial)', uploadFirst:'⬆ Subir primeira imagem',
     refImages:'Imagens de referência (personagens, lugares, estilo)', uploadRefs:'⬆ Subir referências',
-    genVideo:'Gerar vídeo', genImage:'Gerar imagem', genVoice:'Voz', genTranscription:'Transcrever', genText:'Ajuda no roteiro', genAll:'Rodar cena inteira',
+    genVideo:'Gerar vídeo', genImage:'Gerar imagem', genVoice:'Voz', genMusic:'Música', genTranscription:'Transcrever', genText:'Ajuda no roteiro', genAll:'Rodar cena inteira',
     powersHint:'Quando uma força acaba, o trabalho pula para a próxima automaticamente — você nunca fica sem trabalhar.',
     connectHint:'Conecte cada força em cerca de 1 minuto, guiado passo a passo. Nunca pedimos nem guardamos sua senha nas outras plataformas — você entra no site oficial e cola só a sua chave de API no seu cofre cifrado.',
     vault:'Seu cofre de chaves', vaultHint:'As chaves são cifradas neste aparelho com a sua senha do cofre (AES-GCM). Nunca em texto puro, nunca enviadas para lugar nenhum neste protótipo.',
@@ -58,12 +59,13 @@ const I18N = {
     swapped:(a,b)=>`⚡ Força acabou: ${a} → pulou para ${b}`, started:(j,f)=>`▶ ${j} começou em ${f}`,
     finished:(j,f)=>`✅ ${j} pronto em ${f} (demonstração)`, pkg:(j,f)=>`📦 ${j}: pacote pronto para ${f} — abra, aperte rodar e o resultado volta para cá`,
     noForce:j=>`⏳ ${j} esperando: toda força desse tipo acabou ou não está conectada`,
-    manualDone:'Rodei lá — anexar resultado (demonstração)', jobNames:{video:'Vídeo',image:'Imagem',voice:'Voz',transcription:'Transcrição',text:'Roteiro',code:'Montagem'},
+    manualDone:'Rodei lá — anexar resultado (demonstração)', jobNames:{video:'Vídeo',image:'Imagem',voice:'Voz',music:'Música',transcription:'Transcrição',text:'Roteiro',code:'Montagem'},
     wizardApi:f=>[`Abra o site oficial do ${f} e entre com seu próprio Google/e-mail (grátis).`,`Crie uma chave de API no painel oficial.`,`Copie a chave e cole abaixo — ela vai só para o seu cofre cifrado.`,`Pronto: o FreeReel já pode chamar essa força e trocar automaticamente quando o limite gratuito acabar.`],
+    wizardOpen:f=>[`Este é um modelo aberto: sem créditos, sem marca d\u2019água. Ele roda na GPU gratuita do Kaggle (~30h/semana).`,`O FreeReel prepara o pacote (prompt, referências, notebook).`,`Você aperta rodar no Kaggle e o resultado volta para a cena aqui.`,`Nenhuma senha é pedida ou guardada, nunca.`],
     wizardManual:f=>[`Abra o site oficial do ${f} e entre com seu próprio Google/e-mail (grátis).`,`Essa força não tem API gratuita, então o FreeReel prepara o pacote (prompt, referências, notebook).`,`Você aperta rodar/gerar lá e o resultado volta para a cena aqui.`,`Nenhuma senha é pedida ou guardada, nunca.`],
     sceneAudio:'Áudio da cena (para transcrição real)', uploadAudio:'⬆ Subir áudio', audioLang:'Idioma do áudio',
     transcript:'Transcrição (real)', groupReal:'✅ Real agora — conecte sua chave', groupApi:'🔌 Pronta para conectar (guiado)',
-    groupManual:'📦 Pacote manual — você aperta rodar lá',
+    groupManual:'📦 Pacote manual — você aperta rodar lá', groupOpen:'🧩 Modelo aberto no Kaggle — sem cota, sem marca d\u2019água', freePowerLabel:'Força gratuita:',
     morePowers:'Mais forças entram aos poucos: a gente pesquisa e conecta uma de cada vez. A filinha acima é tudo que dá para usar hoje.',
     realConnected:'REAL · conectada', keySaved:'Chave salva — abra o cofre', removeKey:'Remover',
     needAudio:'⬆ Suba primeiro o áudio da cena, depois aperte Transcrever.',
@@ -161,20 +163,22 @@ function renderPowers(){
   $('#powerList').innerHTML = Object.values(state.forces).map(f=>{
     const pct = Math.min(100, Math.round(f.used/f.capacity*100));
     return `<div class="power"><div class="power-head"><span>${f.name}</span>${powerPill(f)}</div>
-      <small>${f.types.map(x=>t().jobNames[x]).join(' · ')} — ${f.realLimit}</small>
+      <small>${f.types.map(x=>t().jobNames[x]).join(' · ')}</small>
+      <small><strong>${t().freePowerLabel}</strong> ${escapeHtml(f.freePower[lang])}</small>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <small>${REAL_POWERS.includes(f.id)
         ? `~US$ ${f.used.toFixed(2)} ${lang==='pt'?'estimados neste aparelho':'estimated on this device'} / US$ ${f.capacity}`
         : `${f.used}/${f.capacity} ${f.unit} (demo)`}</small></div>`;
   }).join('');
-  const row = f => `<div class="connect-row"><div><strong>${f.name}</strong> ${powerPill(f)}<br><small>${f.realLimit}</small></div>
+  const row = f => `<div class="connect-row"><div><strong>${f.name}</strong> ${powerPill(f)}<br><small><strong>${t().freePowerLabel}</strong> ${escapeHtml(f.freePower[lang])}</small></div>
      <div class="row-btns"><button class="mini" data-connect="${f.id}">${connectedKeys.has(f.id)?t().reconnect:t().connect}</button>
      ${connectedKeys.has(f.id)?`<button class="mini" data-remove="${f.id}">${t().removeKey}</button>`:''}</div></div>`;
   const all = Object.values(state.forces);
   $('#connectList').innerHTML =
     `<div class="connect-group">${t().groupReal}</div>` + all.filter(f=>REAL_POWERS.includes(f.id)).map(row).join('') +
     `<div class="connect-group">${t().groupApi}</div>` + all.filter(f=>!REAL_POWERS.includes(f.id) && f.mode==='api').map(row).join('') +
-    `<div class="connect-group">${t().groupManual}</div>` + all.filter(f=>f.mode==='manual').map(row).join('');
+    `<div class="connect-group">${t().groupManual}</div>` + all.filter(f=>f.mode==='manual' && !f.open).map(row).join('') +
+    `<div class="connect-group">${t().groupOpen}</div>` + all.filter(f=>f.open).map(row).join('');
   document.querySelectorAll('[data-connect]').forEach(b=>b.onclick=()=>openWizard(b.dataset.connect));
   document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>removeKey(b.dataset.remove));
 }
@@ -285,7 +289,7 @@ async function runRealTranscription(fromAll){
 }
 document.querySelectorAll('[data-job]').forEach(b=>b.onclick=()=>
   b.dataset.job==='transcription' ? runRealTranscription(false) : enqueueJob(b.dataset.job));
-$('#genAll').onclick=()=>['video','image','voice','transcription','text'].forEach((ty,i)=>
+$('#genAll').onclick=()=>['video','image','voice','music','transcription','text'].forEach((ty,i)=>
   setTimeout(()=> ty==='transcription' ? runRealTranscription(true) : enqueueJob(ty), i*450));
 
 /* ---------- editing / uploads ---------- */
@@ -356,6 +360,7 @@ function openWizard(id){
   wizardForce = state.forces[id];
   $('#wizardTitle').textContent = `${t().connect}: ${wizardForce.name}`;
   const steps = REAL_POWERS.includes(wizardForce.id) ? t().wizardReal(wizardForce.name)
+    : wizardForce.open ? t().wizardOpen(wizardForce.name)
     : wizardForce.mode==='api' ? t().wizardApi(wizardForce.name) : t().wizardManual(wizardForce.name);
   $('#wizardSteps').innerHTML = steps.map(s=>`<li>${escapeHtml(s)}</li>`).join('');
   $('#wizardSite').href = wizardForce.site;

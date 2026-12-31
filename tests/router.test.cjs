@@ -9,23 +9,23 @@ let ev = R.dispatch(s, j);
 // ZeroGPU demo: used 4/5, video cost 2 -> not enough, swaps to Modal
 ok(j.forceId === 'modal' && j.status === 'running', 'video skips near-limit ZeroGPU to Modal');
 
-// rate limit: exhausted + requeued + swapped to next (manual Kaggle package)
+// rate limit: exhausted + requeued + swapped to next (manual Dreamina package)
 ev = R.complete(s, j, { rateLimited: true });
 ok(s.forces.modal.exhaustedUntil > s.now, 'modal marked exhausted until renewal');
 ok(ev.some(e => e.type === 'requeued'), 'job requeued, scene not lost');
-ok(j.forceId === 'kaggle' && j.status === 'manual-package', 'swapped to manual Kaggle package');
-ok(ev.some(e => e.type === 'swapped' && e.from === 'modal' && e.to === 'kaggle'), 'swap event visible');
+ok(j.forceId === 'dreamina' && j.status === 'manual-package', 'swapped to manual Dreamina package');
+ok(ev.some(e => e.type === 'swapped' && e.from === 'modal' && e.to === 'dreamina'), 'swap event visible');
 
 // manual completion consumes quota and finishes
 ev = R.complete(s, j);
-ok(j.status === 'done' && s.forces.kaggle.used === 16, 'manual job done, quota consumed');
+ok(j.status === 'done' && s.forces.dreamina.used === 55, 'manual job done, quota consumed');
 
 // text order + swap on limit
 s = R.createState(Date.UTC(2026, 11, 31, 22, 0));
 j = R.enqueue(s, { type: 'text', sceneId: 's1' }); R.dispatch(s, j);
 ok(j.forceId === 'groq', 'text starts on Groq');
 R.complete(s, j, { rateLimited: true });
-ok(j.forceId === 'nvidia-nim' && j.status === 'running', 'text swaps Groq -> NVIDIA NIM');
+ok(j.forceId === 'glm-flash' && j.status === 'running', 'text swaps Groq -> GLM Flash');
 
 // voice: ElevenLabs near limit (9200+900>10000) -> Gemini
 s = R.createState(Date.UTC(2026, 11, 31, 22, 0));
@@ -54,5 +54,20 @@ s = R.createState(Date.now());
 s.forces.deepgram.connected = false;
 j = R.enqueue(s, { type: 'transcription', sceneId: 's1' }); R.dispatch(s, j);
 ok(j.forceId === 'assemblyai', 'disconnected Deepgram skipped to AssemblyAI');
+
+// catalog: every force shows how much free power it has, EN and PT
+ok(R.CATALOG.every(f => f.freePower && f.freePower.en.length > 20 && f.freePower.pt.length > 20),
+   'every force shows its free power in EN and PT');
+ok(new Set(R.CATALOG.map(f => f.id)).size === R.CATALOG.length, 'no duplicated force');
+// new forces from the 31/12/2026 research are in the queue
+['kling','dreamina','pixverse','vidu','qwen-api','glm-flash','siliconflow','fish-audio',
+ 'ace-step','cosyvoice','sensevoice','qwen-image','hunyuanvideo','wan','minimax-audio']
+  .forEach(id => ok(R.CATALOG.some(f => f.id === id), 'force present: ' + id));
+// music starts on the open ACE-Step package (no quota, no watermark)
+s = R.createState(Date.now());
+j = R.enqueue(s, { type: 'music', sceneId: 's1' }); R.dispatch(s, j);
+ok(j.forceId === 'ace-step' && j.status === 'manual-package', 'music starts on open ACE-Step');
+// open models are manual packages, never fake API
+ok(R.CATALOG.filter(f => f.open).every(f => f.mode === 'manual'), 'open models are manual packages');
 
 console.log(n + '/' + n + ' router tests passed');

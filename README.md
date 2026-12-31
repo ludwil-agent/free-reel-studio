@@ -4,10 +4,17 @@
 
 A video-editor-style web studio for making anime with free compute powers:
 write a big story/prompt per scene, upload a first image and reference
-images, queue video/image/voice/transcription/script jobs, and watch the
-power router swap automatically when one free quota runs out — Kaggle,
-Colab, Google Flow, Modal, Hugging Face ZeroGPU, Deepgram, AssemblyAI,
-ElevenLabs, Groq, Cloudflare, OpenRouter, NVIDIA NIM, Gemini, Daytona, E2B.
+images, queue video/image/voice/music/transcription/script jobs, and watch the
+power router swap automatically when one free quota runs out. The Connect
+tab lists **32 powers**, each showing how much free power it really gives
+(quota/credits, renewal, watermark/commercial terms, how it connects —
+researched 2026-12-31): Kaggle, Colab, Google Flow, Modal, Hugging Face
+ZeroGPU, Dreamina, Kling, PixVerse, Vidu, Deepgram, AssemblyAI, ElevenLabs,
+Fish Audio, MiniMax Audio, Groq, Cloudflare, OpenRouter, NVIDIA NIM, Gemini,
+Zhipu GLM Flash, SiliconFlow, Qwen API, Daytona, E2B, plus open models that
+run on Kaggle's free GPU with no quota and no watermark (Wan 2.2,
+HunyuanVideo, CogVideoX, Qwen-Image, Kolors, CosyVoice, ACE-Step,
+SenseVoice).
 
 English first, 🇺🇸/🇧🇷 flag buttons switch everything. Designed and directed
 by Wilson de Jesus (Ludwil Unity), built with AI assistance. Voluntary
@@ -30,7 +37,7 @@ testing; not announced on showcases yet.
   out (limit/quota error), the job swaps to the other automatically. Your
   key never leaves your device except to that provider's official API —
   no key is baked into this code or repository.
-- Other powers (video/image/voice/script) still run in **labeled demo
+- Other powers (video/image/voice/music/script) still run in **labeled demo
   mode**: routing/swap simulation using the real researched free limits
   (scaled), so the automatic swap is visible. No real video is generated
   yet. Real APIs plug in one by one; the Connect tab is the queue of
@@ -41,8 +48,12 @@ testing; not announced on showcases yet.
   verification. Each person signs in on the official site (guided, ~1 min)
   and pastes only their own API key into their encrypted vault. Passwords
   are never asked or stored.
-- Manual powers (Kaggle/Colab/Flow) have no free API: the studio prepares
-  the package, the person presses run, the result returns to the scene.
+- Manual powers (Kaggle/Colab/Flow/Dreamina/Kling/PixVerse/Vidu/MiniMax)
+  have no free API: the studio prepares the package, the person presses
+  run, the result returns to the scene. Free tiers there usually carry a
+  watermark and no commercial use — each power says so in the app.
+- Open models run on Kaggle's free GPU (~30h/week): no credits, no
+  watermark; the limit is GPU time and each model's license.
 
 ## Run locally
 

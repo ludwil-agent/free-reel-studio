@@ -67,3 +67,64 @@ uma senha dele, conectar Deepgram (site oficial → API Keys → criar chave →
 colar no cofre) e/ou AssemblyAI, subir um áudio curto na cena e apertar
 Transcrever. Publicado no GitHub/Pages para ele mostrar; vitrine só depois
 que ele aprovar testando.
+
+**Kling AI como força de vídeo candidata (pergunta do Wilson, 31/12/2026
+20:09; pesquisa registrada na ideia nº 2 do Diário de Ideias Malucas):**
+Wilson perguntou do "cling quatro ponto cinco" gratuito com créditos.
+Veredito honesto conferido em 31/12/2026: o Kling 4.5 Preview existe
+(14/12/2026, clipes 3–45s com som), mas é **só para assinante pago** —
+não está no gratuito. O plano Basic gratuito do Kling não tem crédito
+diário/mensal publicado (só cadastro/login mensal em quantidade não
+publicada; "66/dia" é mito, 66 é a taxa de compra), sai com marca d'água,
+sem uso comercial, teto 720p. A API oficial do Kling é paga (pacotes
+pré-pagos, trial ~US$ 9–9,80/30 dias, pacotes cheios a partir de
+US$ 500–700/180 dias), sem cota gratuita. **Como conectaria no FreeReel:**
+força manual com pacote, igual Flow — o app prepara prompt + referência,
+a pessoa gera no site do Kling, baixa e anexa na cena; por chave no cofre
+só se um dia houver assinatura/pacote de API aprovado pelo Wilson com
+teto. Novas forças manuais de vídeo pesquisadas junto: **Dreamina
+(Seedance) 120 créditos/dia** no gratuito (marca d'água, sem comercial) e
+**PixVerse 60 + 30 créditos/dia** até 540p com marca d'água; Hailuo é só
+boas-vindas de 3 dias, Pika/Luma sem gratuito útil. Nada cadastrado nem
+gasto; entram na filinha quando Wilson mandar construir.
+
+**Forças chinesas + filinha completa com a força gratuita de cada uma
+(Wilson aprovou em 31/12/2026 20:10–20:12):** Wilson mandou pesquisar as
+IAs chinesas ("queen" = Qwen, da Alibaba) e, respondendo ao pedido de
+autorização expressa por causa da checagem de segurança na pasta, disse
+"sim ok você pode colocar lá mas você vê quanto de força eles tem gratuito
+pra gente também" — autorizado mexer na pasta e mostrar quanto de força
+gratuita cada força tem. Pesquisa completa registrada na ideia nº 2 do
+Diário de Ideias Malucas (conferida em 31/12/2026, sem cadastro nem
+gasto). **Entraram na filinha do app** (aba Conectar + medidor de forças,
+32 forças no total, cada uma mostrando em EN/PT quanto de força gratuita
+tem — cota/créditos, renovação, marca d'água/uso comercial e como
+conecta; quantidade não divulgada escrita como não divulgada, sem
+inventar):
+- **Manual com pacote (vídeo):** Kling (sem crédito diário/mensal
+  publicado, só cadastro/login mensal em quantidade não divulgada;
+  4.5 Preview só pago; marca d'água, 720p), Dreamina 120 créditos/dia,
+  PixVerse 60 + 30/dia até 540p, Vidu créditos de login em quantidade
+  não divulgada (~20s/mês a 540p) — todos com marca d'água/sem comercial
+  no gratuito.
+- **Chave no cofre (automático):** Zhipu GLM Flash (gratuito permanente
+  na API, sem cartão, limite exato não divulgado), SiliconFlow (US$ 1
+  inicial, 200+ modelos numa chave), Qwen API (~1M tokens/modelo por 90
+  dias; cadastro pede método de pagamento — só com ok do Wilson), Fish
+  Audio (8.000 créditos/mês ~7 min de voz + modelo free de teste na API).
+- **Modelo aberto no Kaggle (sem cota, sem marca d'água, grupo novo na
+  aba Conectar):** Wan 2.2 e HunyuanVideo 1.5 e CogVideoX-2B (vídeo),
+  Qwen-Image e Kolors (imagem; Kolors comercial pede registro),
+  CosyVoice (voz), ACE-Step (música com vocal 50+ línguas, MIT, saída
+  comercial) e SenseVoice (transcrição; PT não é o forte). Limite é a
+  GPU gratuita do Kaggle (~30h/semana).
+- **Manual (voz/música):** MiniMax Audio 10.000 créditos/mês no site
+  (~12 min de voz ou ~33 músicas); API sem cota gratuita.
+- Botão novo **Música** na cena (ACE-Step → MiniMax → SiliconFlow) e
+  "Rodar cena inteira" inclui música. Ordem de troca atualizada por tipo
+  (API automática primeiro, manual/aberto depois). Transcrição real
+  Deepgram → AssemblyAI intacta; nenhuma chave no código; vídeo/imagem/
+  voz/música/roteiro seguem demonstração rotulada até plugar API real uma
+  de cada vez. Testes: roteador 32/32 (inclui toda força com força
+  gratuita EN/PT, sem duplicidade, música no ACE-Step) + transcrição
+  18/18. Publicado no GitHub/Pages; nenhuma vitrine anunciada.
