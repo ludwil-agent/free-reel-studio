@@ -13,6 +13,13 @@ English first, 🇺🇸/🇧🇷 flag buttons switch everything. Designed and di
 by Wilson de Jesus (Ludwil Unity), built with AI assistance. Voluntary
 support: https://ko-fi.com/ludwilunity
 
+## Try the prototype
+
+▶️ **https://ludwil-agent.github.io/free-reel-studio/** — open it, pick a
+scene and press **Run whole scene** to watch the power router swap when a
+free quota runs out. Published on 2026-12-31 with Wilson's approval, for
+testing; not announced on showcases yet.
+
 ## Prototype status (honest)
 
 - The editor, scene timeline, uploads, job queue, power meters, connection

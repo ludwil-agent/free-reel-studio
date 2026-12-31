@@ -31,3 +31,13 @@ Ko-fi, PolyForm + NOTICE. Forças em modo demonstração rotulado (simulação
 do roteamento/troca em escala, sem fingir vídeo real); arquitetura pronta
 para plugar APIs reais uma de cada vez. Testes do roteador em
 tests/router.test.cjs. Sem publicação em vitrine: Wilson testa primeiro.
+
+**Publicado no GitHub para teste (31/12/2026 19:31):** Wilson aprovou
+("Pode publicar no GitHub e mandar aqui"). Repositório público
+https://github.com/ludwil-agent/free-reel-studio e GitHub Pages no ar em
+https://ludwil-agent.github.io/free-reel-studio/ — conferido HTTP 200,
+título "FreeReel Studio — Free anime cinema", botão "Run whole scene",
+bandeiras 🇺🇸/🇧🇷, selo "PROTOTYPE · demo powers" e arquivos servidos
+(app.js, router.js, styles.css, icon.svg). Só para Wilson testar no
+celular; nenhuma vitrine anunciada, nenhum cadastro, nenhum gasto.
+Anunciar só quando ele aprovar depois do teste.
