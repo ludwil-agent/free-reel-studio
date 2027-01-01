@@ -24,8 +24,10 @@ support: https://ko-fi.com/ludwilunity
 
 ▶️ **https://ludwil-agent.github.io/free-reel-studio/** — open it, pick a
 scene and press **Run whole scene** to watch the power router swap when a
-free quota runs out. Published on 2026-12-31 with Wilson's approval, for
-testing; not announced on showcases yet.
+free quota runs out. Published on 2026-12-31 with Wilson's approval;
+showcase launch approved by Wilson on 2027-01-01 — he keeps testing it in
+parallel and welcomes honest feedback (connect a power, transcribe an
+audio, check the quota queue): suggestions get applied and retested.
 
 ## Prototype status (honest)
 

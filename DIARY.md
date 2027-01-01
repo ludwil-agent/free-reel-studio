@@ -128,3 +128,22 @@ inventar):
   de cada vez. Testes: roteador 32/32 (inclui toda força com força
   gratuita EN/PT, sem duplicidade, música no ACE-Step) + transcrição
   18/18. Publicado no GitHub/Pages; nenhuma vitrine anunciada.
+
+**Lançamento nas vitrines autorizado (01/01/2027 14:53–14:54):** Wilson
+disse "o nosso aplicativo de anime também você pode publicar também...
+avisa pra todo mundo, põe nas plataformas" e acrescentou: "O aplicativo
+mesmo eu vou estar testando, mas mesmo assim você publica lá se alguém ver
+alguma coisa diferente já vai ajudando pra gente estar melhorando". Ou
+seja: ele segue testando em paralelo (ainda não conectou as chaves dele,
+sem pressa) e quer publicado mesmo assim, convidando feedback específico
+(conectar uma força, transcrever um áudio, fila de cotas), com sugestões
+aplicadas e reteste pedido. Preparação local feita em 01/01/2027: prints
+reais em `lancamento/` (editor, fila de forças, aba Connect com cotas,
+fila rodando), vídeo demo de 13s do editor/fila, logo/galeria Product
+Hunt e textos honestos em `SHOWCASE.md` (protótipo em evolução, transcrição
+real, resto demonstração rotulada, sem promessa de força infinita).
+Publicação nas vitrines (AI Lounge avisando o pessoal, Product Hunt,
+Indie Hackers, Peerlist, LinkedIn, Reddit, X; itch.io/Dev.to só se
+honesto/sem pausa) fica com o agente de navegador — registrar links aqui
+quando voltarem. Coordenado com o lançamento do SNITCH DOMINO 3D no mesmo
+dia: posts separados, aviso ao pessoal pode citar os dois.
