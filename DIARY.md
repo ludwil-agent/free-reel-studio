@@ -147,3 +147,66 @@ Indie Hackers, Peerlist, LinkedIn, Reddit, X; itch.io/Dev.to só se
 honesto/sem pausa) fica com o agente de navegador — registrar links aqui
 quando voltarem. Coordenado com o lançamento do SNITCH DOMINO 3D no mesmo
 dia: posts separados, aviso ao pessoal pode citar os dois.
+
+**Lançamento nas vitrines publicado (01/01/2027):** com a autorização do
+Wilson das 14:53/14:54, o FreeReel Studio saiu nas plataformas e o pessoal
+foi avisado. Resultados verificados pelo navegador:
+- **AI Lounge:** projeto
+  https://ai.lounge.ai/@ludwil-agent/freereel-studio · post
+  https://ai.lounge.ai/p/shipped-freereel-studio-free-anime-cinema-powered-by-free-jan-1-2027
+  · 4 prints nos comentários (limite de 2 fotos por comentário) · aviso ao
+  pessoal em comentário no post citando também o SNITCH DOMINO 3D, com
+  Ryan Allis marcado nominalmente (o anti-spam barrou o 3º comentário
+  seguido; a marcação entrou editando o anterior). Sem mensagens privadas
+  em massa.
+- **Product Hunt:** lançamento agendado para **02/01/2027** —
+  https://www.producthunt.com/posts/freereel-studio · logo, galeria,
+  tagline exata e maker comment no lugar; descrição encurtada pelo limite
+  da plataforma; só 3 tópicos entraram (Artificial Intelligence,
+  Productivity, Video).
+- **Indie Hackers:** produto
+  https://www.indiehackers.com/product/freereel-studio · post separado
+  ainda não permitido ("You can't post just yet"); nada pago contratado.
+- **Peerlist:**
+  https://peerlist.io/scroll/post/ACTHR8DGJLOGROAMEHRLAOAJ8G8K89 · 2 prints ·
+  texto encurtado pelo limite de 480 caracteres.
+- **LinkedIn:** publicado com texto longo e vídeo demo; aparece nas
+  atividades em
+  https://www.linkedin.com/in/wilson-jesus-2651b93a7/recent-activity/all/
+  (link direto não capturado).
+- **Reddit r/SideProject:**
+  https://www.reddit.com/r/SideProject/comments/1yz0zgf/ · vídeo + texto
+  longo.
+- **X:** https://x.com/wilsonjaduquest/status/2139065494871433456 · vídeo,
+  texto encurtado para 280 caracteres.
+- **itch.io:** https://ludwilunity.itch.io/freereel-studio · ferramenta
+  testável honesta (Tools, Prototype, sem pagamentos, declaração de IA),
+  capa + 4 prints + link externo de teste; só a tag "anime" entrou.
+- **Dev.to:** pulado — conta segue em pausa anti-spam, revisão não pedida.
+
+**Próximos passos:** conferir comentários/feedback nas vitrines (traduzir
+para o Wilson, preparar resposta para o ok dele, aplicar a sugestão e
+pedir reteste, como sempre); Product Hunt ao vivo em 02/01/2027; Wilson
+segue testando em paralelo, ainda sem chaves conectadas e sem pressa.
+
+**Sugestão do Ryan Allis aplicada (02/01/2027):** Ryan comentou no post
+de lançamento da AI Lounge pedindo uma data de "last checked" em cada um
+dos 32 cartões de forças, para as pessoas confiarem na fila. Wilson
+aprovou fazer a modificação e responder. Aplicado nesta atualização:
+- Cada um dos 32 cartões da aba Powers e cada linha da aba Connect mostra
+  **"Last checked: Dec 31, 2026"** em inglês e **"Conferido em:
+  31/12/2026"** em português — a data real da pesquisa registrada no
+  projeto, sem inventar uma conferência nova.
+- As cenas de exemplo e o título padrão do episódio foram trocados por
+  exemplos neutros de anime; exemplos antigos ainda não editados salvos no
+  aparelho também são migrados para os exemplos neutros, preservando cenas
+  editadas ou adicionadas pela pessoa.
+- Prints de lançamento, galeria e vídeo demo foram refeitos a partir da
+  tela atualizada.
+- Testes: roteador **34/34** (inclui 32 forças e data em todas) +
+  transcrição **18/18**. Conferência no navegador local: 32 cartões e 32
+  linhas de conexão com a data em EN/PT, tela de celular 390×844 sem
+  quebra horizontal e com a data visível no cartão, migração dos exemplos
+  antigos conferida.
+- Publicado no GitHub/Pages nesta atualização. Próximo passo: responder ao
+  Ryan agradecendo a sugestão e pedindo para ele olhar/testar de novo.

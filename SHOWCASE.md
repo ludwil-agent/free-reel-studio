@@ -10,7 +10,7 @@ pronto. Sem pedir voto. Contribuição voluntária: https://ko-fi.com/ludwilunit
 Jogar/testar: https://ludwil-agent.github.io/free-reel-studio/
 Código: https://github.com/ludwil-agent/free-reel-studio
 Prints/vídeo: pasta `lancamento/` (01-editor, 02-powers-queue,
-03-connect-quotas, 04-queue-running, freereel-studio-demo.mp4 13s,
+03-connect-quotas, 04-queue-running, freereel-studio-demo.mp4 12.6s,
 producthunt-logo-480, producthunt-gallery-1200x600).
 
 ## Título / tagline
@@ -26,8 +26,8 @@ transcription tools all give some free quota, but each one runs out. So
 FreeReel lines up 32 free "powers" in one queue — Kaggle, Google Flow,
 Dreamina, Deepgram, AssemblyAI, GLM Flash, open models like Wan and
 ACE-Step, and more — each card showing how much free power it really
-gives, when it renews, whether the free tier has a watermark, and how it
-connects. When one quota runs out, the job swaps to the next power
+gives, when it renews, whether the free tier has a watermark, how it
+connects, and when that free quota was last checked. When one quota runs out, the job swaps to the next power
 automatically, so the work never just stops.
 
 Honest status, because this is a prototype still evolving: transcription
@@ -79,7 +79,7 @@ would help a lot, and I apply suggestions.
 Tagline: Make anime with free AI powers that swap when quotas end
 Description: FreeReel Studio is a browser anime studio that lines up 32
 free AI compute powers in one queue — each showing its real free quota,
-renewal, watermark terms and how it connects. When one quota runs out,
+renewal, watermark terms, how it connects and when it was last checked. When one quota runs out,
 jobs swap to the next power automatically. Prototype, honestly labeled:
 transcription is real today (Deepgram → AssemblyAI with your own key in
 an encrypted on-device vault); video/image/voice/music are demo or manual
@@ -117,7 +117,7 @@ tiles. Thank you for always testing my things! 🙏
 ## Notas para quem publica (navegador)
 - Checar duplicata em cada vitrine antes de postar; nada de pedir voto.
 - Prints: 01-editor, 02-powers-queue, 03-connect-quotas, 04-queue-running.
-  Vídeo: freereel-studio-demo.mp4 (13s, editor + fila rodando).
+  Vídeo: freereel-studio-demo.mp4 (12,6s, editor + fila rodando).
 - Product Hunt: logo producthunt-logo-480.png, galeria
   producthunt-gallery-1200x600.png + prints; agendar lançamento.
 - Dev.to só se saiu da pausa anti-spam. itch.io só como ferramenta

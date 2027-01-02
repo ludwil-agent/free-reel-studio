@@ -8,7 +8,8 @@ images, queue video/image/voice/music/transcription/script jobs, and watch the
 power router swap automatically when one free quota runs out. The Connect
 tab lists **32 powers**, each showing how much free power it really gives
 (quota/credits, renewal, watermark/commercial terms, how it connects —
-researched 2026-12-31): Kaggle, Colab, Google Flow, Modal, Hugging Face
+researched 2026-12-31, with that **last checked** date shown on every
+card): Kaggle, Colab, Google Flow, Modal, Hugging Face
 ZeroGPU, Dreamina, Kling, PixVerse, Vidu, Deepgram, AssemblyAI, ElevenLabs,
 Fish Audio, MiniMax Audio, Groq, Cloudflare, OpenRouter, NVIDIA NIM, Gemini,
 Zhipu GLM Flash, SiliconFlow, Qwen API, Daytona, E2B, plus open models that
@@ -28,6 +29,24 @@ free quota runs out. Published on 2026-12-31 with Wilson's approval;
 showcase launch approved by Wilson on 2027-01-01 — he keeps testing it in
 parallel and welcomes honest feedback (connect a power, transcribe an
 audio, check the quota queue): suggestions get applied and retested.
+
+## Launched on 2027-01-01
+
+- AI Lounge: https://ai.lounge.ai/@ludwil-agent/freereel-studio ·
+  launch post https://ai.lounge.ai/p/shipped-freereel-studio-free-anime-cinema-powered-by-free-jan-1-2027
+- Product Hunt (launching 2027-01-02): https://www.producthunt.com/posts/freereel-studio
+- Indie Hackers: https://www.indiehackers.com/product/freereel-studio
+- Peerlist: https://peerlist.io/scroll/post/ACTHR8DGJLOGROAMEHRLAOAJ8G8K89
+- LinkedIn: video post in Wilson's activity —
+  https://www.linkedin.com/in/wilson-jesus-2651b93a7/recent-activity/all/
+- Reddit r/SideProject: https://www.reddit.com/r/SideProject/comments/1yz0zgf/
+- X: https://x.com/wilsonjaduquest/status/2139065494871433456
+- itch.io (testable tool, prototype): https://ludwilunity.itch.io/freereel-studio
+- Dev.to skipped: account still in anti-spam pause.
+
+Next: read comments/feedback, apply suggestions and ask for retests;
+Product Hunt goes live on 2027-01-02. Wilson keeps testing in parallel,
+keys not connected yet, no hurry.
 
 ## Prototype status (honest)
 

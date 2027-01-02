@@ -29,7 +29,7 @@ const I18N = {
     wizardManual:f=>[`Open the official ${f} site and sign in with your own Google/e-mail (free).`,`This power has no free API, so FreeReel prepares the package (prompt, references, notebook).`,`You press run/generate there and the result returns to the scene here.`,`No password is ever asked or stored.`],
     sceneAudio:'Scene audio (for real transcription)', uploadAudio:'⬆ Upload audio', audioLang:'Audio language',
     transcript:'Transcript (real)', groupReal:'✅ Real now — connect your key', groupApi:'🔌 Ready to connect (guided)',
-    groupManual:'📦 Manual package — you press run there', groupOpen:'🧩 Open model on Kaggle — no quota, no watermark', freePowerLabel:'Free power:',
+    groupManual:'📦 Manual package — you press run there', groupOpen:'🧩 Open model on Kaggle — no quota, no watermark', freePowerLabel:'Free power:', lastCheckedLabel:'Last checked',
     morePowers:'More powers join little by little: we research, then connect one by one. The queue above is everything usable today.',
     realConnected:'REAL · connected', keySaved:'Key saved — unlock vault', removeKey:'Remove',
     needAudio:'⬆ Upload the scene audio first, then press Transcribe.',
@@ -65,7 +65,7 @@ const I18N = {
     wizardManual:f=>[`Abra o site oficial do ${f} e entre com seu próprio Google/e-mail (grátis).`,`Essa força não tem API gratuita, então o FreeReel prepara o pacote (prompt, referências, notebook).`,`Você aperta rodar/gerar lá e o resultado volta para a cena aqui.`,`Nenhuma senha é pedida ou guardada, nunca.`],
     sceneAudio:'Áudio da cena (para transcrição real)', uploadAudio:'⬆ Subir áudio', audioLang:'Idioma do áudio',
     transcript:'Transcrição (real)', groupReal:'✅ Real agora — conecte sua chave', groupApi:'🔌 Pronta para conectar (guiado)',
-    groupManual:'📦 Pacote manual — você aperta rodar lá', groupOpen:'🧩 Modelo aberto no Kaggle — sem cota, sem marca d\u2019água', freePowerLabel:'Força gratuita:',
+    groupManual:'📦 Pacote manual — você aperta rodar lá', groupOpen:'🧩 Modelo aberto no Kaggle — sem cota, sem marca d\u2019água', freePowerLabel:'Força gratuita:', lastCheckedLabel:'Conferido em',
     morePowers:'Mais forças entram aos poucos: a gente pesquisa e conecta uma de cada vez. A filinha acima é tudo que dá para usar hoje.',
     realConnected:'REAL · conectada', keySaved:'Chave salva — abra o cofre', removeKey:'Remover',
     needAudio:'⬆ Suba primeiro o áudio da cena, depois aperte Transcrever.',
@@ -80,12 +80,27 @@ let lang = localStorage.getItem('freereel-lang') || 'en';
 const t = () => I18N[lang];
 
 const COLORS = ['#ffd75e','#5eead4','#f9a8d4','#a5b4fc','#86efac','#fca5a5','#93c5fd'];
-let scenes = JSON.parse(localStorage.getItem('freereel-scenes') || 'null') || [
-  { id:'s1', title:'Opening — the golden angel returns', dur:10, prompt:'Krasgnaél, the angel in golden technological armor, descends over a cyberpunk city at dusk. Rain of neon light, camera slowly pushes in on his face. He whispers: "I came back for her." Anime cinematic style, dramatic rim light, 16:9.', first:null, refs:[] },
-  { id:'s2', title:'The cocoon laboratory', dur:10, prompt:'Inside a cold laboratory, soulless cyborg villains guard a scientific cocoon where an unborn girl sleeps, her infinite soul energy glowing. Slow dolly shot, blue and gold contrast.', first:null, refs:[] },
-  { id:'s3', title:'Rescue and escape', dur:10, prompt:'Krasgnaél breaks the cocoon, cradles the light of the little soul and flies through the neon city toward the dawn. Epic orchestral mood, speed lines, hopeful ending.', first:null, refs:[] },
-  { id:'s4', title:'Title card', dur:10, prompt:'Golden title appears over the sunrise city: RAGNAROK CYBERPUNK. Particles of light, choir swell, fade to white.', first:null, refs:[] }
+const DEFAULT_SCENES = [
+  { id:'s1', title:'Opening — sunrise over the city', dur:10, prompt:'A young hero watches the sunrise over a neon city. The camera slowly pushes in as the first light touches the rooftops. Anime cinematic style, hopeful mood, 16:9.', first:null, refs:[] },
+  { id:'s2', title:'The workshop', dur:10, prompt:'Inside a cozy workshop, two friends repair a small flying machine while sparks and morning light fill the room. Slow dolly shot, warm colors.', first:null, refs:[] },
+  { id:'s3', title:'Chase through the neon streets', dur:10, prompt:'A bicycle courier races through neon streets at dusk, weaving between market stalls as city lights streak past. Dynamic camera, speed lines, playful energy.', first:null, refs:[] },
+  { id:'s4', title:'Title card', dur:10, prompt:'Your anime title appears over the sunrise city. Particles of light drift upward, music swells, then fade to white.', first:null, refs:[] }
 ];
+let scenes;
+try { scenes = JSON.parse(localStorage.getItem('freereel-scenes') || 'null'); } catch(e) { scenes = null; }
+// Replace only the untouched example scenes from the first prototype with
+// neutral examples; scenes a person edited or added are preserved.
+const OLD_EXAMPLE_TITLE_HASHES = [516481895, 2594867210, 2657689536, 2934180381];
+const titleHash = value => { let hash = 0x811c9dc5;
+  for (let i = 0; i < value.length; i++) { hash ^= value.charCodeAt(i); hash = Math.imul(hash, 0x01000193) >>> 0; }
+  return hash; };
+if (!Array.isArray(scenes) || !scenes.length ||
+    (scenes.length === OLD_EXAMPLE_TITLE_HASHES.length &&
+     scenes.every((s, i) => s.id === 's' + (i + 1) && titleHash(String(s.title || '')) === OLD_EXAMPLE_TITLE_HASHES[i] &&
+       !s.first && !(s.refs && s.refs.length) && !s.transcript))) {
+  scenes = JSON.parse(JSON.stringify(DEFAULT_SCENES));
+  try { localStorage.setItem('freereel-scenes', JSON.stringify(scenes)); } catch(e) {}
+}
 let current = 0;
 const state = R.createState(Date.now());
 const connectedKeys = new Set(JSON.parse(localStorage.getItem('freereel-connected') || '[]'));
@@ -159,18 +174,26 @@ function powerPill(f){
   if(f.mode==='manual') return `<span class="pill manual">${t().manual}</span>`;
   return `<span class="pill ok">${t().connected}</span>`;
 }
+function lastCheckedText(f){
+  const [year, month, day] = String(f.lastChecked || '').split('-');
+  if (!year || !month || !day) return '';
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const date = lang === 'pt' ? `${day}/${month}/${year}` : `${months[Number(month) - 1]} ${Number(day)}, ${year}`;
+  return `${t().lastCheckedLabel}: ${date}`;
+}
 function renderPowers(){
   $('#powerList').innerHTML = Object.values(state.forces).map(f=>{
     const pct = Math.min(100, Math.round(f.used/f.capacity*100));
     return `<div class="power"><div class="power-head"><span>${f.name}</span>${powerPill(f)}</div>
       <small>${f.types.map(x=>t().jobNames[x]).join(' · ')}</small>
       <small><strong>${t().freePowerLabel}</strong> ${escapeHtml(f.freePower[lang])}</small>
+      <small class="last-checked">${lastCheckedText(f)}</small>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <small>${REAL_POWERS.includes(f.id)
         ? `~US$ ${f.used.toFixed(2)} ${lang==='pt'?'estimados neste aparelho':'estimated on this device'} / US$ ${f.capacity}`
         : `${f.used}/${f.capacity} ${f.unit} (demo)`}</small></div>`;
   }).join('');
-  const row = f => `<div class="connect-row"><div><strong>${f.name}</strong> ${powerPill(f)}<br><small><strong>${t().freePowerLabel}</strong> ${escapeHtml(f.freePower[lang])}</small></div>
+  const row = f => `<div class="connect-row"><div><strong>${f.name}</strong> ${powerPill(f)}<br><small><strong>${t().freePowerLabel}</strong> ${escapeHtml(f.freePower[lang])}</small><small class="last-checked">${lastCheckedText(f)}</small></div>
      <div class="row-btns"><button class="mini" data-connect="${f.id}">${connectedKeys.has(f.id)?t().reconnect:t().connect}</button>
      ${connectedKeys.has(f.id)?`<button class="mini" data-remove="${f.id}">${t().removeKey}</button>`:''}</div></div>`;
   const all = Object.values(state.forces);

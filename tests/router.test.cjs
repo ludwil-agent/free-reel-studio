@@ -56,8 +56,11 @@ j = R.enqueue(s, { type: 'transcription', sceneId: 's1' }); R.dispatch(s, j);
 ok(j.forceId === 'assemblyai', 'disconnected Deepgram skipped to AssemblyAI');
 
 // catalog: every force shows how much free power it has, EN and PT
+ok(R.CATALOG.length === 32, 'catalog has 32 powers');
 ok(R.CATALOG.every(f => f.freePower && f.freePower.en.length > 20 && f.freePower.pt.length > 20),
    'every force shows its free power in EN and PT');
+ok(R.CATALOG.every(f => f.lastChecked === '2026-12-31'),
+   'every power card carries the real last-checked date');
 ok(new Set(R.CATALOG.map(f => f.id)).size === R.CATALOG.length, 'no duplicated force');
 // new forces from the 31/12/2026 research are in the queue
 ['kling','dreamina','pixverse','vidu','qwen-api','glm-flash','siliconflow','fish-audio',
